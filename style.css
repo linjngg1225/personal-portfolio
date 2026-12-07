@@ -39,6 +39,3 @@ article footer { border-top:1px solid #888e83; margin-top:24px; padding-top:12px
 .bars { max-width:580px; } .bars label { display:block; margin:.75em 0; } .bars progress { width:100%; accent-color:#ad381a; display:block; }
 @media (max-width:599px) { .hero,.cards { grid-template-columns:1fr; } section { padding:36px 0; } figure { margin-top:28px; } nav { font-size:14px; } .timeline li { grid-template-columns:48px 1fr; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } article { transition:none; } article:hover { transform:none; } }
-
-/* Compare a compact project-card layout on narrow screens. */
-@media (max-width:599px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
