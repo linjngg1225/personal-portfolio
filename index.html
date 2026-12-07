@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>林勁｜個人作品集</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes spin-label { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion:no-preference) {
+      #record b { animation:spin-label 5s linear infinite paused; }
+    }
+    #record:focus-visible { outline:3px solid white; outline-offset:4px; }
+    #listening a, .cards article > a { text-decoration:underline; text-underline-offset:3px; }
+  </style>
 </head>
 <body>
 <header><a class="logo" href="#about" aria-label="林勁，回到首頁">LJ<span>●</span></a>
@@ -14,11 +22,19 @@
   <div><p class="kicker">LIN JING / PORTFOLIO</p><h1>林勁<span>.</span></h1>
   <p class="intro">從寫歌、挑衣服，到站上舞台用英文主持。這裡收錄我親手完成的三件作品。</p>
   <a class="action" href="#projects">看我的作品 ↓</a></div>
-  <figure><div class="record" role="img" aria-label="以黑膠唱片和 LJ 字母設計的個人形象示意圖"><b>LJ</b></div><figcaption>〈FEELINGS〉<span>原創音樂</span></figcaption></figure>
+  <figure>
+    <button type="button" id="record" class="record" aria-label="播放 FEELINGS" aria-controls="listening" style="border:0;cursor:pointer;padding:0;color:inherit"><b>LJ</b></button>
+    <figcaption>〈FEELINGS〉<span id="record-label">▶ 播放</span></figcaption>
+    <div id="listening" hidden style="margin-top:16px">
+      <div id="video"></div>
+      <p id="notice" role="status"></p>
+      <a href="https://youtu.be/MixsUR_oW6U">在 YouTube 聆聽 ↗</a>
+    </div>
+  </figure>
 </section>
 <section id="projects"><p class="kicker">SELECTED WORK</p><h2>作品集</h2>
 <div class="cards">
-<article><small>MUSIC</small><h3 lang="en">FEELINGS</h3><p>把寫下的詞、旋律與人聲錄成一首完整的歌。</p><footer>作詞、作曲、演唱、錄音、混音<br>編曲由他人負責</footer></article>
+<article><small>MUSIC</small><h3 lang="en">FEELINGS</h3><p>把寫下的詞、旋律與人聲錄成一首完整的歌。</p><a href="https://youtu.be/MixsUR_oW6U">到 YouTube 聽〈FEELINGS〉 ↗</a><footer>作詞、作曲、演唱、錄音、混音<br>編曲由他人負責</footer></article>
 <article><small>STYLE</small><h3>二手衣選品</h3><p>從衣櫃裡挑出適合轉售的單品，拍攝商品照，整理成上架資料。</p><footer>獨立選品、拍攝、定價、上架與出貨</footer></article>
 <article><small>ON STAGE</small><h3>校際交流主持</h3><p>日本學校來訪時，以英文主持校內交流活動。</p><footer>英文活動主持人</footer></article>
 </div></section>
@@ -26,7 +42,61 @@
 <section id="experience"><p class="kicker">TIMELINE</p><h2>經歷</h2>
 <ol class="timeline"><li><b>國中</b><div><h3>鋼琴檢定</h3><p>通過 Yamaha 鋼琴檢定 6 級。</p></div></li>
 <li><b>高中</b><div><h3>球場與舞台</h3><p>擔任籃球校隊先發，也在熱音社擔任主唱與鍵盤手，並參與日本學校來訪的英文主持。</p></div></li>
+<li><b>高中</b><div><h3>TOEIC 多益 825 分</h3><p>取得多益藍色證書。</p></div></li>
+<li><b>高三</b><div><h3>幼獅盃全國第二名</h3><p>高三參加幼獅盃，獲得全國亞軍。</p></div></li>
 <li><b>暑假</b><div><h3>生活紀錄</h3><p>暑假發生機車事故。</p></div></li>
 <li><b>大一</b><div><h3>大學籃球隊</h3><p>加入甲三籃球隊。</p></div></li></ol></section>
 <section id="contact"><p class="kicker">CONTACT</p><h2>聯絡我</h2><a class="email" href="mailto:linjngg.1225@gmail.com">linjngg.1225@gmail.com ↗</a></section>
-</main></body></html>
+</main>
+<script>
+const record = document.querySelector("#record");
+const label = document.querySelector("#record-label");
+const listening = document.querySelector("#listening");
+const notice = document.querySelector("#notice");
+let player;
+let ready = false;
+
+function showPlayback(playing) {
+  label.textContent = playing ? "Ⅱ 暫停" : "▶ 播放";
+  record.setAttribute("aria-label", playing ? "暫停 FEELINGS" : "播放 FEELINGS");
+  record.querySelector("b").style.animationPlayState = playing ? "running" : "paused";
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("video", {
+    events: {
+      onReady() { ready = true; },
+      onStateChange(event) { showPlayback(event.data === YT.PlayerState.PLAYING); },
+      onAutoplayBlocked() { notice.textContent = "請點影片內的播放鍵開始聆聽。"; },
+      onError() {
+        showPlayback(false);
+        notice.textContent = "影片無法嵌入播放，可使用下方的 YouTube 連結。";
+      }
+    }
+  });
+};
+
+record.addEventListener("click", () => {
+  if (listening.hidden) {
+    listening.hidden = false;
+    const frame = document.createElement("iframe");
+    frame.id = "video";
+    frame.title = "FEELINGS 音樂播放器";
+    frame.allow = "autoplay; encrypted-media; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.style.cssText = "width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0";
+    frame.src = "https://www.youtube.com/embed/MixsUR_oW6U?autoplay=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    document.getElementById("video").replaceWith(frame);
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.append(api);
+  } else if (ready) {
+    notice.textContent = "";
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+    else player.playVideo();
+  } else {
+    notice.textContent = "請使用影片內的播放鍵，或在 YouTube 聆聽。";
+  }
+});
+</script>
+</body></html>
