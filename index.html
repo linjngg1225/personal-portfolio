@@ -6,6 +6,10 @@
   <title>林勁｜個人作品集</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    .school-details { margin:0; }
+    .school-details dt { font-weight:700; font-size:1.15rem; }
+    .school-details dd { margin:0 0 .8rem; }
+    .school-details dd:last-child { margin-bottom:0; }
     @keyframes spin-label { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion:no-preference) {
       #record b { animation:spin-label 5s linear infinite paused; }
@@ -23,7 +27,7 @@
   <p class="intro">從寫歌、挑衣服，到站上舞台用英文主持。這裡收錄我親手完成的三件作品。</p>
   <a class="action" href="#projects">看我的作品 ↓</a></div>
   <figure>
-    <button type="button" id="record" class="record" aria-label="播放 FEELINGS" aria-controls="listening" style="border:0;cursor:pointer;padding:0;color:inherit"><b>LJ</b></button>
+    <button type="button" id="record" class="record" aria-label="播放 FEELINGS" aria-controls="listening" style="border:0;cursor:pointer;padding:0;color:inherit"><b role="img" aria-label="林勁的 LJ 黑膠唱片頭像">LJ</b></button>
     <figcaption>〈FEELINGS〉<span id="record-label">▶ 播放</span></figcaption>
     <div id="listening" hidden style="margin-top:16px">
       <div id="video"></div>
@@ -41,12 +45,16 @@
 <section id="skills"><p class="kicker">SKILLS</p><h2>技能</h2><ul class="tags"><li>詞曲創作</li><li>錄音與混音</li><li>英文活動主持</li><li>服飾選品與販售</li><li>鋼琴演奏</li></ul></section>
 <section id="experience"><p class="kicker">TIMELINE</p><h2>經歷</h2>
 <ol class="timeline"><li><b>國中</b><div><h3>鋼琴檢定</h3><p>通過 Yamaha 鋼琴檢定 6 級。</p></div></li>
-<li><b>高中</b><div><h3>球場與舞台</h3><p>擔任籃球校隊先發，也在熱音社擔任主唱與鍵盤手，並參與日本學校來訪的英文主持。</p></div></li>
-<li><b>高中</b><div><h3>TOEIC 多益 825 分</h3><p>取得多益藍色證書。</p></div></li>
-<li><b>高三</b><div><h3>幼獅盃全國第二名</h3><p>高三參加幼獅盃，獲得全國亞軍。</p></div></li>
+<li><b>高中</b><dl class="school-details">
+  <dt>籃球校隊</dt><dd>擔任校隊先發球員。</dd>
+  <dt>競賽成績</dt><dd>高三獲得幼獅盃全國第二名。</dd>
+  <dt>音樂社團</dt><dd>在熱音社擔任主唱與鍵盤手。</dd>
+  <dt>國際交流</dt><dd>日本學校來訪時，擔任交流活動的英文主持人。</dd>
+  <dt>英語檢定</dt><dd>TOEIC 多益 825 分，取得藍色證書。</dd>
+</dl></li>
 <li><b>暑假</b><div><h3>生活紀錄</h3><p>暑假發生機車事故。</p></div></li>
 <li><b>大一</b><div><h3>大學籃球隊</h3><p>加入甲三籃球隊。</p></div></li></ol></section>
-<section id="contact"><p class="kicker">CONTACT</p><h2>聯絡我</h2><a class="email" href="mailto:linjngg.1225@gmail.com">linjngg.1225@gmail.com ↗</a></section>
+<section id="contact"><p class="kicker">CONTACT</p><h2>聯絡我</h2><a class="email" href="mailto:linjngg.1225@gmail.com">linjngg.1225@gmail.com ↗</a><p><a href="https://github.com/linjngg1225">GitHub · linjngg1225 ↗</a></p></section>
 </main>
 <script>
 const record = document.querySelector("#record");
